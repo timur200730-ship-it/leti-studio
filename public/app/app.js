@@ -8,7 +8,7 @@ app.innerHTML='<div class="eyebrow">ЛЕTИ STUDIO / '+labels[view].toUpperCase(
 const draw=()=>{const q=document.querySelector("#search").value.toLowerCase();const s=document.querySelector("#status").value;const filtered=subset.filter(x=>(!s||x.status===s)&&(!q||(x.title+" "+(x.notes||"")).toLowerCase().includes(q)));document.querySelector("#asset-list").innerHTML=filtered.length?filtered.map(x=>'<div class="asset-row"><div><b>'+escapeHtml(x.title)+'</b><small>'+x.id+' · '+escapeHtml(x.notes||"")+'</small></div><span class="tag">'+statusName(x.status)+'</span></div>').join(""):'<div class="empty">Пока нет подтверждённых записей в этом разделе. Новые материалы добавим после инвентаризации.</div>'};document.querySelector("#search").addEventListener("input",draw);document.querySelector("#status").addEventListener("change",draw);draw()}
 function getBookDrafts(){try{return JSON.parse(localStorage.getItem("leti-book-drafts")||"{}")}catch(e){return{}}}
 function saveBookDrafts(v){localStorage.setItem("leti-book-drafts",JSON.stringify(v))}
-function bookStory(day){const base=bookContent.stories.find(s=>s.day===day);if(!base)return null;return {...base,...(getBookDrafts()[day]||{})}}
+function getBookEntries(){const all=bookContent.stories.map(s=>({...s,...(getBookDrafts()[s.day]||{})}));for(const [day,d] of Object.entries(getBookDrafts()))if(d.newStory&&!all.some(s=>s.day===Number(day)))all.push({...d,day:Number(day),part:d.part??activePart});return all.sort((a,b)=>a.day-b.day)}\nfunction bookStory(day){const base=bookContent.stories.find(s=>s.day===day);const draft=getBookDrafts()[day];if(!base&&draft?.newStory)return {...draft,day,part:draft.part??activePart};if(!base)return null;return {...base,...(draft||{})}}
 function renderPublishing(app){
 if(!bookContent){app.innerHTML='<div class="empty">Не удалось загрузить каталог книги. Обнови страницу.</div>';return}
 const drafts=getBookDrafts();
@@ -18,7 +18,7 @@ let activePart=0;
 function drawParts(){
 document.getElementById("bookPartList").innerHTML=bookContent.parts.map((p,i)=>'<button type="button" class="book-part '+(i===activePart?"active":"")+'" data-part="'+i+'"><span>'+String(p.number).padStart(2,"0")+'</span><div><b>'+escapeHtml(p.title)+'</b><small>'+escapeHtml(p.range)+'</small></div></button>').join("");
 const p=bookContent.parts[activePart],end=[31,59,90,120,151,181,212,243,273,304,334,364][activePart];
-const list=bookContent.stories.filter(s=>s.day>=p.firstDay&&s.day<=end);
+const list=getBookEntries().filter(s=>s.day>=p.firstDay&&s.day<=end);
 document.getElementById("bookDayList").innerHTML='<div class="day-list-heading">Истории · '+list.length+'</div>'+list.map(s=>'<button type="button" class="book-day '+(selectedBookDay===s.day?"active":"")+'" data-day="'+s.day+'"><span>День '+s.day+'</span><b>'+escapeHtml(s.title)+'</b><small>'+bookStatusLabel((drafts[s.day]||s).status)+'</small></button>').join("")+(list.length?"":'<div class="empty compact">В этой части пока нет перенесённых историй. Здесь можно создать первый день.</div>');
 }
 function bookStatusLabel(s){return({source:"Источник",outline:"Сюжетный план",draft:"Черновик",review:"На проверке",approved:"Утверждено"})[s]||"Черновик"}
@@ -31,10 +31,10 @@ document.getElementById("resetBookDay").onclick=()=>{const all=getBookDrafts();d
 document.getElementById("exportBook").onclick=exportBookContent;
 }
 function escapeAttr(s){return escapeHtml(s||"").replace(/\\n/g," ")}
-function exportBookContent(){const merged={...bookContent,stories:bookContent.stories.map(s=>({...s,...(getBookDrafts()[s.day]||{})}))};const blob=new Blob([JSON.stringify(merged,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="leti-364-redaction.json";a.click();URL.revokeObjectURL(url)}
+function exportBookContent(){const merged={...bookContent,stories:getBookEntries()};const blob=new Blob([JSON.stringify(merged,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="leti-364-redaction.json";a.click();URL.revokeObjectURL(url)}
 document.getElementById("bookPartList").addEventListener("click",e=>{const b=e.target.closest("[data-part]");if(!b)return;activePart=Number(b.dataset.part);selectedBookDay=null;drawParts();document.getElementById("bookEditor").innerHTML='<div class="empty">Выбери историю из списка или добавь новый день.</div>'});
 document.getElementById("bookDayList").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(b)drawEditor(Number(b.dataset.day))});
-document.getElementById("addBookDay").onclick=()=>{const p=bookContent.parts[activePart],end=[31,59,90,120,151,181,212,243,273,304,334,364][activePart];const used=bookContent.stories.map(s=>s.day);let day=p.firstDay;while(day<=end&&used.includes(day))day++;if(day>end){toast("В этой части нет свободного номера дня");return}const all=getBookDrafts();all[day]={title:"Новая история",story:[""],insight:[],practiceTitle:"Шаг к себе",questions:[],task:"",thought:"",status:"draft",newStory:true};saveBookDrafts(all);drawEditor(day);toast("Создан новый черновик · День "+day)};
+document.getElementById("addBookDay").onclick=()=>{const p=bookContent.parts[activePart],end=[31,59,90,120,151,181,212,243,273,304,334,364][activePart];const used=getBookEntries().map(s=>s.day);let day=p.firstDay;while(day<=end&&used.includes(day))day++;if(day>end){toast("В этой части нет свободного номера дня");return}const all=getBookDrafts();all[day]={title:"Новая история",story:[""],insight:[],practiceTitle:"Шаг к себе",questions:[],task:"",thought:"",status:"draft",newStory:true,part:activePart};saveBookDrafts(all);drawEditor(day);toast("Создан новый черновик · День "+day)};
 drawParts();const first=bookContent.stories[0];if(first)drawEditor(first.day);
 }
 function renderCharacters(app){
