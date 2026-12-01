@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#11131b">
   <meta name="description" content="ЛеТи Studio — единая творческая мастерская">
   <title>ЛеТи Studio</title>
-  <link rel="stylesheet" href="app/styles.css">
+  <link rel="manifest" href="manifest.webmanifest">\n  <link rel="icon" href="public/icon.svg" type="image/svg+xml">\n  <link rel="stylesheet" href="app/styles.css">
 </head>
 <body>
   <div class="shell">
@@ -54,6 +54,6 @@
       </section>
     </main>
   </div>
-  <script src="app/app.js"></script>
+  <script src="app/app.js"></script>\n  <script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body>
 </html>
