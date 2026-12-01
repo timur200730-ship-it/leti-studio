@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#11131b">
   <meta name="description" content="ЛеТи Studio — единая творческая мастерская">
   <title>ЛеТи Studio</title>
-  <link rel="manifest" href="manifest.webmanifest">\n  <link rel="icon" href="public/icon.svg" type="image/svg+xml">\n  <link rel="stylesheet" href="app/styles.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app/styles.css">
 </head>
 <body>
   <div class="shell">
     <aside class="sidebar">
-      <a class="brand" href="#" aria-label="ЛеТи Studio">
-        <span class="brand-mark">Л</span><span><b>ЛеТи</b><small>STUDIO</small></span>
-      </a>
+      <a class="brand" href="#" aria-label="ЛеТи Studio"><img src="./leti-winged-logo.svg" alt="ЛеТи с крыльями"><span><b>ЛеТи</b><small>STUDIO</small></span></a>
       <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
       <nav id="navigation">
         <button class="nav-item active" data-view="overview">Обзор</button>
@@ -54,6 +54,7 @@
       </section>
     </main>
   </div>
-  <script src="app/app.js"></script>\n  <script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+  <script src="./app/app.js"></script>
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body>
 </html>
