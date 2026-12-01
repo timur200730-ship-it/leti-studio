@@ -1,0 +1,19 @@
+{
+  "name": "ЛеТи Studio",
+  "short_name": "ЛеТи Studio",
+  "description": "Единая творческая мастерская проекта ЛеТи",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11131b",
+  "theme_color": "#11131b",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
