@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131b">
+  <meta name="description" content="ЛеТи Studio — единая творческая мастерская">
+  <title>ЛеТи Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">\n  <link rel="icon" href="public/icon.svg" type="image/svg+xml">\n  <link rel="stylesheet" href="app/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ЛеТи Studio">
+        <span class="brand-mark">Л</span><span><b>ЛеТи</b><small>STUDIO</small></span>
+      </a>
+      <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav id="navigation">
+        <button class="nav-item active" data-view="overview"><span>⌂</span> Обзор</button>
+        <button class="nav-item" data-view="music"><span>♫</span> Музыка</button>
+        <button class="nav-item" data-view="publishing"><span>▤</span> Издательство</button>
+        <button class="nav-item" data-view="visual"><span>▧</span> Визуальная мастерская</button>
+        <button class="nav-item" data-view="digital"><span>▣</span> Цифровые продукты</button>
+        <button class="nav-item" data-view="universe"><span>✧</span> Персонажи и вселенная</button>
+        <button class="nav-item" data-view="archive"><span>▱</span> Архив и реестр</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Рабочая версия · 0.1</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumb">ТВОРЧЕСКАЯ ВСЕЛЕННАЯ <span>/</span> <b id="crumb">Обзор</b></div><div class="top-actions"><span class="avatar">Л</span></div></header>
+      <section class="content" id="app">
+        <div class="hero">
+          <div class="eyebrow">ЕДИНОЕ ПРОСТРАНСТВО ПРОЕКТА</div>
+          <h1>Творчество,<br><em>собранное в одном месте.</em></h1>
+          <p>Музыка, истории, образы и цифровые продукты — единая вселенная «ЛеТи».</p>
+          <div class="hero-note">С Верой в каждого <span>✦</span></div>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">РАБОЧЕЕ ПРОСТРАНСТВО</div><h2>Творческие направления</h2></div><span class="muted">Начальная конфигурация</span></div>
+        <div class="module-grid">
+          <button class="module-card" data-view="music"><span class="module-icon">♫</span><b>Музыкальная студия</b><small>Песни · альбомы · Suno · аудио</small><span class="card-arrow">↗</span></button>
+          <button class="module-card" data-view="publishing"><span class="module-icon">▤</span><b>Издательство</b><small>Книги · главы · редакции</small><span class="card-arrow">↗</span></button>
+          <button class="module-card" data-view="visual"><span class="module-icon">▧</span><b>Визуальная мастерская</b><small>Обложки · постеры · бренд</small><span class="card-arrow">↗</span></button>
+          <button class="module-card" data-view="digital"><span class="module-icon">▣</span><b>Цифровые продукты</b><small>PWA · репозитории · версии</small><span class="card-arrow">↗</span></button>
+          <button class="module-card" data-view="universe"><span class="module-icon">✧</span><b>Персонажи и вселенная</b><small>Герои · связи · сюжетные линии</small><span class="card-arrow">↗</span></button>
+          <button class="module-card" data-view="archive"><span class="module-icon">▱</span><b>Архив и управление</b><small>Реестр · версии · решения</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">КАТАЛОГ</div><h2>Материалы в системе</h2></div><span class="muted" id="asset-count">Загрузка…</span></div>
+        <div class="stats-grid" id="stats"></div>
+        <div class="section-head"><div><div class="eyebrow">ПРИНЦИП РАБОТЫ</div><h2>Ничего не теряем. Ничего не подменяем.</h2></div></div>
+        <div class="principle"><span>01</span><div><b>У каждого материала есть источник</b><p>Фиксируем, откуда он получен и насколько подтверждён.</p></div></div>
+        <div class="principle"><span>02</span><div><b>У каждой версии есть статус</b><p>Идея, черновик, согласование, утверждение и публикация — разные этапы.</p></div></div>
+        <div class="principle"><span>03</span><div><b>Проекты остаются самостоятельными</b><p>Студия связывает материалы, но не изменяет оригинальные приложения и рукописи.</p></div></div>
+        <footer>ЛеТи Studio <span>·</span> Творческая вселенная <span>·</span> 2026</footer>
+      </section>
+    </main>
+  </div>
+  <script src="app/app.js"></script>\n  <script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</body>
+</html>
