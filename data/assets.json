@@ -1,0 +1,14 @@
+[
+  {"id":"LET-BR-001","type":"brand","title":"ЛеТи","status":"approved","evidence":"previous_conversation","notes":"Слоган: С Верой в каждого"},
+  {"id":"LET-MU-001","type":"song","title":"Пока мы верим","status":"draft","evidence":"previous_conversation","notes":"Упоминалась в ранней альбомной концепции; мастер не подтверждён"},
+  {"id":"LET-MU-002","type":"song","title":"Шаг за шагом","status":"draft","evidence":"previous_conversation","notes":"Мотивационная песня; наличие финального аудио не подтверждено"},
+  {"id":"LET-MU-003","type":"song","title":"Не суди","status":"draft","evidence":"previous_conversation","notes":"Обсуждались варианты текста/аранжировки и визуала"},
+  {"id":"LET-MU-004","type":"song","title":"Rocky (Не сдавайся)","status":"draft","evidence":"previous_conversation","notes":"Песня о преодолении"},
+  {"id":"LET-MU-005","type":"song","title":"364 дня","status":"draft","evidence":"previous_conversation","notes":"Обсуждались полный текст дуэта и обложка"},
+  {"id":"LET-MU-006","type":"song","title":"Не отпускай мечту","status":"draft","evidence":"previous_conversation","notes":"Обсуждалось исполнение без рэпа"},
+  {"id":"LET-MU-007","type":"song","title":"Пока горит горизонт","status":"draft","evidence":"previous_conversation","notes":"Обсуждались генерации; финальная версия не подтверждена"},
+  {"id":"LET-MU-008","type":"song","title":"Сквозь расстояния","status":"draft","evidence":"previous_conversation","notes":"Текст и визуальная концепция обсуждались"},
+  {"id":"LET-LT-001","type":"book","title":"364 шага к себе","status":"in_progress","evidence":"previous_conversation","notes":"Книга; редакции требуют сверки"},
+  {"id":"LET-DG-001","type":"pwa","title":"ЛеТи — 364 шага к себе","status":"published","evidence":"github_repository","url":"https://github.com/timur200730-ship-it/364-days","notes":"Не менять в рамках создания студии"},
+  {"id":"LET-VIS-001","type":"logo","title":"Логотип ЛеТи с крыльями","status":"review","evidence":"library_reference","notes":"Нужно подтвердить актуальный исходник"}
+]
