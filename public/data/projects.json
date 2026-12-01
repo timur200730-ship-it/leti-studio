@@ -1,0 +1,7 @@
+[
+  {"id":"LET-PROJ-MUSIC","name":"Музыкальная студия","type":"music","status":"in_progress","description":"Песни, альбомы, аудиоверсии и производство"},
+  {"id":"LET-PROJ-BOOK","name":"364 шага к себе","type":"publishing","status":"in_progress","description":"Книга, рукописи, главы и редакторская работа"},
+  {"id":"LET-PROJ-VISUAL","name":"Визуальная мастерская","type":"visual","status":"in_progress","description":"Логотипы, обложки, постеры и референсы"},
+  {"id":"LET-PROJ-APP","name":"Приложение 364 шага к себе","type":"digital","status":"published","description":"Отдельный PWA-проект; не изменять без согласования"},
+  {"id":"LET-PROJ-UNIVERSE","name":"Персонажи и вселенная","type":"universe","status":"in_progress","description":"Герои, биографии, сюжетные связи и музыкальные линии"}
+]
