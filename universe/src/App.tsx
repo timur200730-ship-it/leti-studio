@@ -1,0 +1,141 @@
+import { useMemo, useRef, useState } from "react";
+import { ArrowDown, ArrowRight, BookOpen, ChevronDown, Disc3, Download, Headphones, Menu, Pause, Play, Search, Sparkles, Users, X } from "lucide-react";
+import { characters, tracks } from "./content";
+
+type Section = "home" | "music" | "stories" | "characters" | "world" | "video" | "book" | "about";
+
+const nav: { id: Section; label: string }[] = [
+  { id: "music", label: "Музыка" },
+  { id: "stories", label: "Истории" },
+  { id: "characters", label: "Герои" },
+  { id: "world", label: "Общий мир" },
+  { id: "video", label: "Видеомир" },
+  { id: "book", label: "Книга" },
+];
+
+export default function App() {
+  const [active, setActive] = useState<Section>("home");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [currentTrack, setCurrentTrack] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const selectedTrack = tracks.find((track) => track.id === currentTrack) ?? null;
+  const filteredTracks = useMemo(
+    () => tracks.filter((track) => track.title.toLowerCase().includes(query.toLowerCase())),
+    [query]
+  );
+
+  const go = (section: Section) => {
+    setActive(section);
+    setMenuOpen(false);
+    document.getElementById(section)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const playTrack = (id: string) => {
+    const track = tracks.find((item) => item.id === id);
+    if (!track?.audioUrl) {
+      setCurrentTrack(id);
+      setPlaying(false);
+      return;
+    }
+    if (currentTrack === id && playing) {
+      audioRef.current?.pause();
+      setPlaying(false);
+      return;
+    }
+    setCurrentTrack(id);
+    setPlaying(true);
+    window.setTimeout(() => { void audioRef.current?.play(); }, 0);
+  };
+
+  return (
+    <div className="site-shell">
+      <header className="topbar">
+        <a className="brand" href="#home" onClick={(event) => { event.preventDefault(); go("home"); }}>
+          <span className="brand-mark">Л</span>
+          <span className="brand-name">ЛеТИ<small>UNIVERSE</small></span>
+        </a>
+        <nav className={menuOpen ? "main-nav open" : "main-nav"}>
+          {nav.map((item) => <button key={item.id} className={active === item.id ? "nav-link active" : "nav-link"} onClick={() => go(item.id)}>{item.label}</button>)}
+          <button className="nav-about" onClick={() => go("about")}>О проекте</button>
+        </nav>
+        <button className="menu-toggle" aria-label="Открыть меню" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+      </header>
+
+      <main>
+        <section className="hero-section" id="home">
+          <div className="hero-art">
+            <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
+            <div className="hero-light" />
+            <div className="hero-silhouette"><span>Л</span><i>Т</i></div>
+            <div className="hero-caption"><span className="eyebrow">МУЗЫКА · ИСТОРИИ · ЧУВСТВА</span><span className="caption-line" /></div>
+          </div>
+          <div className="hero-copy">
+            <div className="eyebrow"><Sparkles size={14} /> АВТОРСКИЙ МИР ЛЕTИ</div>
+            <h1>Некоторые истории<br /><em>невозможно рассказать</em><br />одной песней.</h1>
+            <p>Музыка, герои и истории, которые продолжаются за пределами звучания.</p>
+            <div className="hero-actions">
+              <button className="button button-gold" onClick={() => go("music")}><Headphones size={17} /> Слушать музыку</button>
+              <button className="button button-ghost" onClick={() => go("stories")}>Открыть истории <ArrowRight size={16} /></button>
+            </div>
+            <div className="hero-footnote"><span className="tiny-star">✦</span> С верой в каждого</div>
+          </div>
+          <button className="scroll-cue" onClick={() => go("music")}><span>ЛИСТАТЬ ДАЛЬШЕ</span><ArrowDown size={16} /></button>
+        </section>
+
+        <section className="section music-section" id="music">
+          <div className="section-heading">
+            <div><span className="eyebrow">ЗВУКОВАЯ ВСЕЛЕННАЯ</span><h2>Музыка ЛеТИ</h2><p>Каждая композиция — отдельная история.</p></div>
+            <span className="section-index">01 / MUSIC</span>
+          </div>
+          <div className="music-toolbar"><div className="catalog-note"><Disc3 size={16} /> Музыкальный каталог</div><label className="search-box"><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Найти песню" /></label></div>
+          <div className="track-grid">
+            {filteredTracks.map((track, index) => <article className="track-card" key={track.id}>
+              <div className={`cover-art cover-${index % 4}`}><span className="cover-monogram">Л</span><span className="cover-orbit" /><button className="cover-play" aria-label={`Открыть ${track.title}`} onClick={() => playTrack(track.id)}><Play size={18} fill="currentColor" /></button><span className="cover-label">ЛЕTИ · MUSIC</span></div>
+              <div className="track-info"><div><h3>{track.title}</h3><span>{track.mood}</span></div><span className="coming-soon">СКОРО</span></div>
+            </article>)}
+          </div>
+          <div className="section-note"><span className="note-dot" /> Каталог готовится к публикации. Аудиозаписи и скачивание появятся после загрузки утверждённых мастер-файлов.</div>
+        </section>
+
+        <section className="section story-section" id="stories">
+          <div className="section-heading">
+            <div><span className="eyebrow">ЗА ПРЕДЕЛАМИ МУЗЫКИ</span><h2>Истории продолжаются</h2><p>У каждой песни есть мир. У каждого мира — свои герои.</p></div>
+            <span className="section-index">02 / STORIES</span>
+          </div>
+          <div className="story-feature">
+            <div className="story-visual"><div className="story-sun" /><div className="story-figure figure-a" /><div className="story-figure figure-b" /><span className="visual-word">STORIES</span></div>
+            <div className="story-copy"><span className="eyebrow">НОВЫЕ ГЛАВЫ ВПЕРЕДИ</span><h3>Мир, в котором<br /><em>герои становятся ближе.</em></h3><p>Здесь будут жить самостоятельные сюжетные линии и истории, которые пересекаются в общей вселенной ЛеТИ.</p><span className="coming-label">РАЗДЕЛ ФОРМИРУЕТСЯ</span></div>
+          </div>
+        </section>
+
+        <section className="section characters-section" id="characters">
+          <div className="section-heading"><div><span className="eyebrow">ТЕ, КТО ДЕЛАЕТ ИСТОРИИ ЖИВЫМИ</span><h2>Герои ЛеТИ</h2><p>У каждого — собственный характер и своя история.</p></div><span className="section-index">03 / CHARACTERS</span></div>
+          <div className="character-grid">
+            {characters.map((character, index) => <article className={`character-card character-${index % 4}`} key={character.id}><div className="character-portrait"><span>{character.initials}</span><i>{String(index + 1).padStart(2, "0")}</i></div><div className="character-meta"><h3>{character.name}</h3><span>{character.note}</span></div></article>)}
+          </div>
+          <div className="section-note">Портреты, биографии и связи персонажей будут добавлены по утверждённым материалам проекта.</div>
+        </section>
+
+        <section className="section world-section" id="world">
+          <div className="world-panel"><span className="eyebrow">ОБЩИЙ МИР</span><h2>Истории могут пересекаться.<br /><em>Судьбы — менять друг друга.</em></h2><p>Общий мир объединяет только те сюжетные линии, которые действительно связаны. Самостоятельные истории сохраняют собственную целостность.</p><div className="world-constellation"><span className="node node-center">ЛеТИ</span><span className="node node-one">Лея</span><span className="node node-two">Тим</span><span className="node node-three">?</span><span className="node node-four">?</span><i className="connection c1" /><i className="connection c2" /><i className="connection c3" /><i className="connection c4" /></div><span className="coming-label">КАРТА СВЯЗЕЙ БУДЕТ ДОПОЛНЕНА</span></div>
+        </section>
+
+        <section className="section video-section" id="video">
+          <div className="section-heading"><div><span className="eyebrow">ВИЗУАЛЬНОЕ ПРОДОЛЖЕНИЕ</span><h2>Видеомир</h2><p>Клипы, визуальные истории и короткие фильмы.</p></div><span className="section-index">04 / VIDEO</span></div>
+          <div className="video-placeholder"><div className="video-play"><Play fill="currentColor" /></div><span className="eyebrow">КАЖДАЯ ИСТОРИЯ МОЖЕТ СТАТЬ КИНО</span><h3>Скоро на экране</h3></div>
+        </section>
+
+        <section className="book-bridge" id="book"><div className="book-symbol"><BookOpen size={34} /></div><div><span className="eyebrow">ОТДЕЛЬНЫЙ ЛИТЕРАТУРНЫЙ ПРОЕКТ</span><h2>364 шага к себе</h2><p>Самостоятельная книга и отдельное приложение. Открыть собственный мир произведения.</p></div><a className="button button-ghost" href="https://364-shagov-k-sebe.vercel.app" target="_blank" rel="noreferrer">Перейти к книге <ArrowRight size={16} /></a></section>
+
+        <section className="about-section" id="about"><span className="eyebrow">АВТОРСКИЙ ПРОЕКТ</span><h2>ЛеТИ</h2><p>Музыка. Истории. Жизнь.</p><span className="about-motto">Некоторые истории невозможно рассказать одной песней.</span></section>
+      </main>
+
+      <footer className="footer"><span>© ЛеТИ · LETI UNIVERSE</span><span>С верой в каждого</span><a href="#home" onClick={(event) => { event.preventDefault(); go("home"); }}>Наверх ↑</a></footer>
+
+      {selectedTrack && <div className="player-bar"><div className="player-track"><span className="player-thumb">Л</span><div><b>{selectedTrack.title}</b><small>{selectedTrack.audioUrl ? "ЛеТИ" : "Аудиозапись готовится"}</small></div></div><div className="player-controls"><button disabled={!selectedTrack.audioUrl} onClick={() => { if (playing) audioRef.current?.pause(); else void audioRef.current?.play(); setPlaying(!playing); }}>{playing ? <Pause /> : <Play />}</button><span className="player-status">{selectedTrack.audioUrl ? (playing ? "Воспроизведение" : "Пауза") : "Скоро"}</span></div><button className="player-close" onClick={() => { audioRef.current?.pause(); setCurrentTrack(null); setPlaying(false); }} aria-label="Закрыть плеер"><X size={17} /></button><audio ref={audioRef} src={selectedTrack.audioUrl} onEnded={() => setPlaying(false)} /></div>}
+    </div>
+  );
+}
