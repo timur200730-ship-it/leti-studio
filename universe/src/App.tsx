@@ -19,6 +19,7 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [currentTrack, setCurrentTrack] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [selectedCharacter, setSelectedCharacter] = useState<(typeof characters)[number] | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const selectedTrack = tracks.find((track) => track.id === currentTrack) ?? null;
@@ -107,14 +108,14 @@ export default function App() {
           </div>
           <div className="story-feature">
             <div className="story-visual"><div className="story-sun" /><div className="story-figure figure-a" /><div className="story-figure figure-b" /><span className="visual-word">STORIES</span></div>
-            <div className="story-copy"><span className="eyebrow">НОВЫЕ ГЛАВЫ ВПЕРЕДИ</span><h3>Мир, в котором<br /><em>герои становятся ближе.</em></h3><p>Здесь будут жить самостоятельные сюжетные линии и истории, которые пересекаются в общей вселенной ЛеТИ.</p><span className="coming-label">РАЗДЕЛ ФОРМИРУЕТСЯ</span></div>
+            <div className="story-copy"><span className="eyebrow">МУЗЫКАЛЬНАЯ ИСТОРИЯ</span><h3>«Не случайно»<br /><em>История, которая начинается со встречи.</em></h3><p>Отдельная сюжетная линия внутри вселенной ЛеТИ. Она будет развиваться самостоятельно и пересекаться с общим миром только там, где это действительно важно для героев.</p><button className="story-track-link" onClick={() => { go("music"); setQuery("Не случайно"); }}>Найти песню в каталоге <ArrowRight size={14} /></button></div>
           </div>
         </section>
 
         <section className="section characters-section" id="characters">
           <div className="section-heading"><div><span className="eyebrow">ТЕ, КТО ДЕЛАЕТ ИСТОРИИ ЖИВЫМИ</span><h2>Герои ЛеТИ</h2><p>У каждого — собственный характер и своя история.</p></div><span className="section-index">03 / CHARACTERS</span></div>
           <div className="character-grid">
-            {characters.map((character, index) => <article className={`character-card character-${index % 4}`} key={character.id}><div className="character-portrait"><span>{character.initials}</span><i>{String(index + 1).padStart(2, "0")}</i></div><div className="character-meta"><h3>{character.name}</h3><span>{character.note}</span></div></article>)}
+            {characters.map((character, index) => <article className={`character-card character-${index % 4}`} key={character.id} onClick={() => setSelectedCharacter(character)} role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") setSelectedCharacter(character); }}><div className="character-portrait"><span>{character.initials}</span><i>{String(index + 1).padStart(2, "0")}</i></div><div className="character-meta"><h3>{character.name}</h3><span>{character.note}</span><small className="profile-link">Открыть профиль <ArrowRight size={12} /></small></div></article>)}
           </div>
           <div className="section-note">Портреты, биографии и связи персонажей будут добавлены по утверждённым материалам проекта.</div>
         </section>
@@ -135,6 +136,7 @@ export default function App() {
 
       <footer className="footer"><span>© ЛеТИ · LETI UNIVERSE</span><span>С верой в каждого</span><a href="#home" onClick={(event) => { event.preventDefault(); go("home"); }}>Наверх ↑</a></footer>
 
+      {selectedCharacter && <div className="profile-backdrop" onClick={() => setSelectedCharacter(null)}><section className="profile-dialog" role="dialog" aria-modal="true" aria-label={`Профиль героя ${selectedCharacter.name}`} onClick={(event) => event.stopPropagation()}><button className="profile-close" onClick={() => setSelectedCharacter(null)} aria-label="Закрыть"><X /></button><div className="profile-kicker eyebrow">ГЕРОИ ЛЕTИ · ПЕРСОНАЛЬНАЯ СТРАНИЦА</div><div className="profile-initial">{selectedCharacter.initials}</div><h2>{selectedCharacter.name}</h2><p>{selectedCharacter.note}. Здесь будет собрана его самостоятельная история, музыкальные темы и связи с другими героями.</p><div className="profile-divider" /><span className="coming-label">ПРОФИЛЬ БУДЕТ РАСКРЫВАТЬСЯ ПО МЕРЕ ВЫХОДА ИСТОРИЙ</span></section></div>}
       {selectedTrack && <div className="player-bar"><div className="player-track"><span className="player-thumb">Л</span><div><b>{selectedTrack.title}</b><small>{selectedTrack.audioUrl ? "ЛеТИ" : "Аудиозапись готовится"}</small></div></div><div className="player-controls"><button disabled={!selectedTrack.audioUrl} onClick={() => { if (playing) audioRef.current?.pause(); else void audioRef.current?.play(); setPlaying(!playing); }}>{playing ? <Pause /> : <Play />}</button><span className="player-status">{selectedTrack.audioUrl ? (playing ? "Воспроизведение" : "Пауза") : "Скоро"}</span></div><button className="player-close" onClick={() => { audioRef.current?.pause(); setCurrentTrack(null); setPlaying(false); }} aria-label="Закрыть плеер"><X size={17} /></button><audio ref={audioRef} src={selectedTrack.audioUrl} onEnded={() => setPlaying(false)} /></div>}
     </div>
   );
