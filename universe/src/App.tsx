@@ -55,8 +55,8 @@ export default function App() {
     <div className="site-shell">
       <header className="topbar">
         <a className="brand" href="#home" onClick={(event) => { event.preventDefault(); go("home"); }}>
-          <img className="brand-logo" src="/assets/brand/leti-logo.svg" alt="ЛеТИ" />
-          <span className="brand-name">ЛеТИ<small>UNIVERSE</small></span>
+          <img className="brand-logo" src="/assets/brand/leti-wings-logo.png" alt="ЛеТИ" />
+          <span className="brand-name brand-universe">UNIVERSE</span>
         </a>
         <nav className={menuOpen ? "main-nav open" : "main-nav"}>
           {nav.map((item) => <button key={item.id} className={active === item.id ? "nav-link active" : "nav-link"} onClick={() => go(item.id)}>{item.label}</button>)}
@@ -70,7 +70,7 @@ export default function App() {
           <div className="hero-art">
             <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
             <div className="hero-light" />
-            <div className="hero-silhouette"><span>Л</span><i>Т</i></div>
+            <img className="hero-emblem" src="/assets/brand/leti-wings-logo.png" alt="ЛеТИ — крылья и звезда" />
             <div className="hero-caption"><span className="eyebrow">МУЗЫКА · ИСТОРИИ · ЧУВСТВА</span><span className="caption-line" /></div>
           </div>
           <div className="hero-copy">
