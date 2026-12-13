@@ -20,3 +20,18 @@
 .profile-dialog p{max-width:370px;margin:0 auto;color:#a7a39a;font-size:12px;line-height:1.9}
 .profile-divider{width:65px;height:1px;margin:25px auto 0;background:#c5a36b77}
 @media(max-width:650px){.profile-dialog{padding:42px 25px}.profile-initial{width:88px;height:88px;font-size:48px}}
+
+/* Character biographies imported from the 364-days source project */
+.profile-backdrop{overflow-y:auto;align-items:start}
+.profile-dialog{max-height:calc(100vh - 40px);overflow-y:auto;text-align:left}
+.profile-dialog .profile-kicker,.profile-dialog .profile-initial,.profile-dialog>h2{text-align:center}
+.profile-tagline{margin:0 auto 24px;text-align:center;color:var(--gold2);font:italic 18px "Playfair Display";font-weight:400}
+.profile-focus{margin:0 auto 28px;padding:17px 19px;border:1px solid #c5a36b40;background:#c5a36b0b}
+.profile-focus>span{display:block;color:var(--gold);font-size:8px;letter-spacing:1.8px;margin-bottom:8px}
+.profile-focus p{max-width:none;margin:0;color:#e3d6c1;font-size:12px;line-height:1.75}
+.profile-biography{max-width:620px;margin:0 auto}
+.profile-biography p{max-width:none;margin:0 0 15px;color:#c3c0b8;font:400 14px/1.9 "DM Sans",sans-serif;text-align:left}
+.profile-coming{max-width:420px;margin:0 auto;text-align:center}
+.profile-coming p{max-width:none;margin:0 auto 22px}
+.profile-dialog .coming-label{display:inline-block}
+@media(max-width:650px){.profile-backdrop{padding:10px}.profile-dialog{max-height:calc(100vh - 20px);padding:40px 22px 28px}.profile-biography p{font-size:13px;line-height:1.8}.profile-tagline{font-size:16px}}
