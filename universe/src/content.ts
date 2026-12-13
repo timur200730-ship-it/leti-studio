@@ -25,7 +25,7 @@ export const tracks: Track[] = [
 ];
 
 export type Character = {
-  id: string; name: string; note: string; initials: string; tagline: string; focus: string; bio?: string[];
+  id: string; name: string; note: string; initials: string; tagline: string; focus: string; bio?: string[]; portrait?: string;
 };
 
 export const characters: Character[] = [
@@ -72,6 +72,7 @@ export const characters: Character[] = [
     "name": "Лея",
     "note": "Главная героиня",
     "initials": "Л",
+    "portrait": "/assets/characters/leya-portrait.webp",
     "tagline": "Женщина, в которой живёт весна",
     "focus": "Любовь к людям, чувствительность, забота о себе и право быть любимой.",
     "bio": [
