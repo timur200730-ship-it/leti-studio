@@ -35,3 +35,9 @@
 .profile-coming p{max-width:none;margin:0 auto 22px}
 .profile-dialog .coming-label{display:inline-block}
 @media(max-width:650px){.profile-backdrop{padding:10px}.profile-dialog{max-height:calc(100vh - 20px);padding:40px 22px 28px}.profile-biography p{font-size:13px;line-height:1.8}.profile-tagline{font-size:16px}}
+
+/* Real single artwork replaces the generated placeholder in catalog cards */
+.cover-art{aspect-ratio:1/1}
+.track-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover-play{z-index:2;background:#101114b8;backdrop-filter:blur(4px)}
+.track-card:hover .track-cover-image{transform:scale(1.025);transition:transform .35s ease}
