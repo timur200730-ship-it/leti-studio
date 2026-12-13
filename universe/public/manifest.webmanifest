@@ -1,0 +1,11 @@
+{
+  "name": "ЛеТИ — LETI UNIVERSE",
+  "short_name": "ЛеТИ",
+  "description": "Музыка, истории и герои, которые продолжаются за пределами песен.",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101113",
+  "theme_color": "#101113",
+  "icons": []
+}
