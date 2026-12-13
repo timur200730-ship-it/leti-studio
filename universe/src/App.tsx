@@ -54,7 +54,7 @@ export default function App() {
     <div className="site-shell">
       <header className="topbar">
         <a className="brand" href="#home" onClick={(event) => { event.preventDefault(); go("home"); }}>
-          <span className="brand-mark">Л</span>
+          <img className="brand-logo" src="/assets/brand/leti-logo.svg" alt="ЛеТИ" />
           <span className="brand-name">ЛеТИ<small>UNIVERSE</small></span>
         </a>
         <nav className={menuOpen ? "main-nav open" : "main-nav"}>
