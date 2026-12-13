@@ -94,7 +94,7 @@ export default function App() {
           <div className="music-toolbar"><div className="catalog-note"><Disc3 size={16} /> Музыкальный каталог</div><label className="search-box"><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Найти песню" /></label></div>
           <div className="track-grid">
             {filteredTracks.map((track, index) => <article className="track-card" key={track.id}>
-              <div className={`cover-art cover-${index % 4}`}><span className="cover-monogram">Л</span><span className="cover-orbit" /><button className="cover-play" aria-label={`Открыть ${track.title}`} onClick={() => playTrack(track.id)}><Play size={18} fill="currentColor" /></button><span className="cover-label">ЛЕTИ · MUSIC</span></div>
+              <div className={`cover-art cover-${index % 4}`}>{track.cover ? <img className="track-cover-image" src={track.cover} alt={`Обложка песни «${track.title}»`} loading="lazy" /> : <><span className="cover-monogram">Л</span><span className="cover-orbit" /><span className="cover-label">ЛЕTИ · MUSIC</span></>}<button className="cover-play" aria-label={`Открыть ${track.title}`} onClick={() => playTrack(track.id)}><Play size={18} fill="currentColor" /></button></div>
               <div className="track-info"><div><h3>{track.title}</h3><span>{track.mood}</span></div><span className="coming-soon">СКОРО</span></div>
             </article>)}
           </div>
