@@ -16,6 +16,8 @@ export const tracks: Track[] = [
   { id: "ne-otpuskay-mechtu", title: "Не отпускай мечту", subtitle: "ЛеТИ", mood: "Вдохновение", published: false },
   { id: "poka-gorit-gorizont", title: "Пока горит горизонт", subtitle: "ЛеТИ", mood: "Преодоление", published: false },
   { id: "rocky-ne-sdavaisya", title: "Rocky (Не сдавайся)", subtitle: "ЛеТИ", mood: "Сила духа", published: false },
+  { id: "ne-sluchaino", title: "Не случайно", subtitle: "ЛеТИ", mood: "История о встрече", published: false },
+  { id: "364-dnya", title: "364 дня", subtitle: "ЛеТИ", mood: "Время и выбор", published: false },
 ];
 
 export const characters = [
