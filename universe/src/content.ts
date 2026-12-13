@@ -6,18 +6,22 @@ export type Track = {
   audioUrl?: string;
   cover?: string;
   published: boolean;
+  cover?: string;
 };
 
 export const tracks: Track[] = [
-  { id: "poka-my-verim", title: "Пока мы верим", subtitle: "ЛеТИ", mood: "Вера и движение", published: false },
-  { id: "ne-sudi", title: "Не суди", subtitle: "ЛеТИ", mood: "Чувства и принятие", published: false },
+  { id: "poka-my-verim", title: "Пока мы верим", subtitle: "ЛеТИ", mood: "Вера и движение", published: false, cover: "/assets/covers/poka-my-verim.webp" },
+  { id: "ne-sudi", title: "Не суди", subtitle: "ЛеТИ", mood: "Чувства и принятие", published: false, cover: "/assets/covers/ne-sudi.webp" },
   { id: "shag-za-shagom", title: "Шаг за шагом", subtitle: "ЛеТИ", mood: "Путь вперёд", published: false },
   { id: "poka-ya-veru", title: "Пока я верю", subtitle: "ЛеТИ", mood: "Надежда", published: false },
   { id: "ne-otpuskay-mechtu", title: "Не отпускай мечту", subtitle: "ЛеТИ", mood: "Вдохновение", published: false },
-  { id: "poka-gorit-gorizont", title: "Пока горит горизонт", subtitle: "ЛеТИ", mood: "Преодоление", published: false },
-  { id: "rocky-ne-sdavaisya", title: "Rocky (Не сдавайся)", subtitle: "ЛеТИ", mood: "Сила духа", published: false },
-  { id: "ne-sluchaino", title: "Не случайно", subtitle: "ЛеТИ", mood: "История о встрече", published: false },
+  { id: "poka-gorit-gorizont", title: "Пока горит горизонт", subtitle: "ЛеТИ", mood: "Преодоление", published: false, cover: "/assets/covers/poka-gorit-gorizont.webp" },
+  { id: "rocky-ne-sdavaisya", title: "Rocky (Не сдавайся)", subtitle: "ЛеТИ", mood: "Сила духа", published: false, cover: "/assets/covers/rocky-ne-sdavaisya.webp" },
+  { id: "ne-sluchaino", title: "Не случайно", subtitle: "ЛеТИ", mood: "История о встрече", published: false, cover: "/assets/covers/ne-sluchaino.webp" },
   { id: "364-dnya", title: "364 дня", subtitle: "ЛеТИ", mood: "Время и выбор", published: false },
+  { id: "na-avtopilote", title: "На автопилоте", subtitle: "ЛеТИ", mood: "Осознанность и выбор", published: false, cover: "/assets/covers/na-avtopilote.webp" },
+  { id: "spasibo-chto-ya-zhivu", title: "Спасибо, что я живу", subtitle: "ЛеТИ", mood: "Благодарность жизни", published: false, cover: "/assets/covers/spasibo-chto-ya-zhivu.webp" },
+  { id: "dve-chashki-kofe", title: "Две чашки кофе", subtitle: "ЛеТИ", mood: "Тепло и близость", published: false, cover: "/assets/covers/dve-chashki-kofe.webp" },
 ];
 
 export type Character = {
